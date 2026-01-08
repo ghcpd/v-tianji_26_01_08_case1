@@ -1,0 +1,109 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently started attracting more contributors.
+
+The project is functional but still evolving. While features are being added steadily, several architectural and design decisions have not yet been standardized, and contributors have begun raising questions about consistency, scalability, and long-term direction.
+
+You are preparing to open community discussions to align contributors before making any final decisions.
+
+Discussion Topics
+Topic 1: State Management Consistency as the Codebase Grows
+
+Currently, todos are managed via the Context API, while other shared concerns—such as filters and theme—are handled using local useState in individual components.
+
+This mixed approach has made it less clear where shared state should live and which patterns new contributors should follow when adding features. Some contributors feel this flexibility is acceptable at the project’s current stage, while others worry it may increase confusion and refactoring cost as the codebase and contributor base grow.
+
+Topic 2: Sharing UI State Across Components
+
+The FilterBar component manages filter state locally, but other components—most notably TodoList—depend on that state to behave correctly.
+
+This has surfaced questions about how UI-driven state should be shared across components without creating tight coupling or unclear data flow. There is ongoing discussion about whether this is a localized implementation issue or a broader design concern that could affect future features with similar cross-component dependencies.
+
+Topic 3: Performance Considerations and Timing of Optimization
+
+At the moment, derived data is recalculated on every render, some components re-render more often than necessary, and localStorage writes occur on each state change.
+
+While these patterns have not caused immediate user-facing problems, some contributors are concerned about how well they will scale as the number of todos grows or as more features are added. Others feel that introducing optimizations too early could add complexity and make the project harder for new contributors to understand.
+
+Your Task
+
+For each topic, write a maintainer-style discussion opening post that could be published in a GitHub Discussion thread.
+
+Your response should:
+
+Explain why the topic is worth discussing at this stage of the project
+
+Acknowledge multiple perspectives or trade-offs raised by contributors
+
+Highlight open questions rather than proposing final decisions
+
+Encourage input from contributors with different levels of experience
+
+Maintain a collaborative, inclusive, and non-prescriptive tone
+
+⚠️ Do not make final architectural decisions or advocate for a single “correct” solution.
+The goal is to frame productive community discussions, not to resolve them.
+
+Title
+
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description
+
+This task evaluates the model’s ability to initiate and frame productive architectural discussions within a growing open-source community.
+
+The focus is on whether the model can surface discussion-worthy issues, articulate trade-offs, and invite diverse contributor perspectives in a way that supports alignment and healthy collaboration over time—rather than prematurely converging on technical solutions.
+
+GitHub Copilot: ### Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Hey everyone! 👋 As maintainers, we're thrilled to see the growing interest and contributions to our Todo app. It's been exciting to watch features come together, but as the project matures, we're noticing some patterns that could benefit from community alignment. This discussion thread is meant to explore a few key areas where we can standardize our approach for better consistency, scalability, and contributor experience.
+
+We'll break this into three focused topics below. For each, we'll outline why it's timely to discuss now, acknowledge different viewpoints, and pose open questions to gather your thoughts. We're not looking to make final decisions here—just to understand perspectives and build consensus as a group. Contributors of all experience levels are welcome to share: whether you've been with us from the start or are just getting familiar with the codebase.
+
+Feel free to reply to specific topics, suggest related ideas, or even propose how we might document our eventual agreements. Let's keep the conversation constructive and inclusive!
+
+---
+
+#### Topic 1: State Management Consistency as the Codebase Grows
+
+As our Todo app gains more features and contributors, the way we handle shared state has become a point of discussion. Right now, we're using the Context API for todo data, while other shared concerns—like filters and themes—are managed with local useState in individual components. This mix has worked well for rapid development, but it's raised questions about where new shared state should live and what patterns to follow.
+
+Why discuss this now? At our current size, the flexibility feels manageable, but as more contributors join and features expand, inconsistent patterns could lead to confusion, duplicated logic, or harder-to-maintain code. Standardizing early might help us scale more smoothly without major refactors later.
+
+We've heard from contributors who appreciate the current approach's simplicity and speed for prototyping, while others worry it might create technical debt or make onboarding tougher for newcomers. Some suggest sticking with Context for everything to centralize state, others see value in exploring lighter alternatives like custom hooks or even a state library for complex cases.
+
+Open questions: How do we balance flexibility for quick iterations with consistency for long-term growth? What criteria should guide when to use Context vs. local state? And how might we document these patterns to make them clearer for contributors at different stages?
+
+We're curious to hear your experiences—whether from similar projects or fresh ideas. What trade-offs have you encountered, and how might we approach this collaboratively?
+
+---
+
+#### Topic 2: Sharing UI State Across Components
+
+A specific example of state sharing has come up with the FilterBar component, which holds filter state locally, but TodoList and other parts of the app rely on it to function properly. This setup works for now, but it's sparked broader conversations about how UI-driven state should flow between components without creating tight dependencies or unclear ownership.
+
+Why discuss this now? As we add more interactive features, patterns like this could multiply, potentially leading to prop drilling, complex lifting of state, or components that are hard to reuse. Addressing it early might prevent future friction in cross-component interactions.
+
+Contributors have different takes: some see this as a minor issue solvable with better component design, while others view it as a symptom of needing clearer guidelines for state sharing. There's debate on whether solutions like lifting state higher, using refs, or event emitters would help, versus keeping things simple with direct prop passing.
+
+Open questions: When does local state in one component become a sharing concern? How can we design component boundaries to minimize coupling while keeping code readable? And what role might composition patterns play in making this more scalable?
+
+Your insights would be valuable here—especially if you've dealt with similar UI state challenges. How have you handled this in your projects, and what considerations matter most for a growing team?
+
+---
+
+#### Topic 3: Performance Considerations and Timing of Optimization
+
+Our app is performing well for users today, but we've noticed some areas where efficiency could be improved—like recalculating derived data on every render, unnecessary re-renders, and localStorage writes on each state change. These haven't caused issues yet, but as the todo list grows or features accumulate, they might start to matter.
+
+Why discuss this now? Introducing optimizations prematurely could add complexity that makes the codebase harder for new contributors to grasp, but waiting too long might lead to user-facing slowdowns or technical debt. This is a good moment to think about when and how to prioritize performance in our evolving project.
+
+Perspectives vary: some contributors feel we should focus on functionality first and optimize reactively based on real metrics, while others advocate for proactive patterns like memoization or debouncing to build good habits early. There's also discussion on whether tools like React DevTools or profiling should guide our decisions.
+
+Open questions: How do we decide when "good enough" becomes "needs optimization"? What lightweight practices could we adopt without overcomplicating things? And how might we balance performance with code clarity for contributors of varying expertise?
+
+We're interested in your thoughts—have you optimized similar apps? What lessons from your experience could help us navigate this trade-off?
+
+---
+
+Thanks for reading through these topics! This is just the start—let's use this thread to gather diverse viewpoints and work toward shared understandings. If you have related concerns or want to dive deeper into any area, jump in below. Looking forward to your contributions! 🚀
