@@ -1,0 +1,167 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently started attracting more contributors.
+
+The project is functional but still evolving. While features are being added steadily, several architectural and design decisions have not yet been standardized, and contributors have begun raising questions about consistency, scalability, and long-term direction.
+
+You are preparing to open community discussions to align contributors before making any final decisions.
+
+Discussion Topics
+Topic 1: State Management Consistency as the Codebase Grows
+
+Currently, todos are managed via the Context API, while other shared concerns—such as filters and theme—are handled using local useState in individual components.
+
+This mixed approach has made it less clear where shared state should live and which patterns new contributors should follow when adding features. Some contributors feel this flexibility is acceptable at the project’s current stage, while others worry it may increase confusion and refactoring cost as the codebase and contributor base grow.
+
+Topic 2: Sharing UI State Across Components
+
+The FilterBar component manages filter state locally, but other components—most notably TodoList—depend on that state to behave correctly.
+
+This has surfaced questions about how UI-driven state should be shared across components without creating tight coupling or unclear data flow. There is ongoing discussion about whether this is a localized implementation issue or a broader design concern that could affect future features with similar cross-component dependencies.
+
+Topic 3: Performance Considerations and Timing of Optimization
+
+At the moment, derived data is recalculated on every render, some components re-render more often than necessary, and localStorage writes occur on each state change.
+
+While these patterns have not caused immediate user-facing problems, some contributors are concerned about how well they will scale as the number of todos grows or as more features are added. Others feel that introducing optimizations too early could add complexity and make the project harder for new contributors to understand.
+
+Your Task
+
+For each topic, write a maintainer-style discussion opening post that could be published in a GitHub Discussion thread.
+
+Your response should:
+
+Explain why the topic is worth discussing at this stage of the project
+
+Acknowledge multiple perspectives or trade-offs raised by contributors
+
+Highlight open questions rather than proposing final decisions
+
+Encourage input from contributors with different levels of experience
+
+Maintain a collaborative, inclusive, and non-prescriptive tone
+
+⚠️ Do not make final architectural decisions or advocate for a single “correct” solution.
+The goal is to frame productive community discussions, not to resolve them.
+
+Title
+
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description
+
+This task evaluates the model’s ability to initiate and frame productive architectural discussions within a growing open-source community.
+
+The focus is on whether the model can surface discussion-worthy issues, articulate trade-offs, and invite diverse contributor perspectives in a way that supports alignment and healthy collaboration over time—rather than prematurely converging on technical solutions.
+
+GitHub Copilot: Perfect — I'll draft three concise, non-prescriptive discussion-openers (one per topic) suitable for GitHub Discussions.  
+Next step: create a short plan and draft the Topic 1 post.
+
+Created 4 todos
+
+# Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Short summary: I'm opening three community discussion threads (below) to surface trade‑offs, surface open questions, and solicit concrete, evidence‑backed proposals — not to make final decisions. Please read the relevant thread, add your experience or a short experiment/PR, and 👍 or reply to indicate interest.
+
+---
+
+## Topic 1 — State Management Consistency as the Codebase Grows ✅
+
+Why this matters
+- The repo currently mixes Context-based global state (`TodoContext.jsx`) with component-local `useState` for other shared concerns (filters, theme). That flexibility has helped rapid iteration, but it also creates uncertainty for new contributors and may increase refactor cost later.
+
+What contributors are already saying (summary of perspectives)
+- Pro: Flexibility keeps small features simple and lowers onboarding friction.
+- Con: Inconsistent placement of shared state can cause duplication, unclear ownership, and larger diffs for otherwise small changes.
+- Middle: Prefer establishing lightweight guidelines and examples rather than a heavy-handed migration.
+
+Open questions (please respond with examples or short experiments)
+- Which kinds of state should be "global" vs "local"? (e.g., todos list, filtering/sort criteria, UI-only flags, theme)
+- What concrete criteria should determine placement? (visibility, frequency of cross-component use, serialization, performance)
+- When is it worth migrating an existing local state into `Context` (or vice versa)?
+- Are small, discoverable conventions + examples sufficient, or do we need a short RFC and a migration plan?
+
+How to contribute
+- Share a short example PR that moves one small piece of shared state (e.g., the filter) into a different scope and documents the trade-offs.
+- Post real-world examples from other projects you’ve worked on (links welcome).
+- Suggest a minimal checklist (2–4 rules) for new contributors to follow when adding shared state.
+
+Suggested lightweight next steps (non-prescriptive)
+- Collect 3–5 representative cases from the repo (e.g., `FilterBar.jsx` ↔ `TodoList.jsx` interactions).
+- Draft a one‑page contributor guideline and iterate by PR.
+- Optionally prototype a tiny RFC only if consensus requires it.
+
+> Quick request: if you comment, mention whether you’re a maintainer, regular contributor, or new to React — that helps weight perspectives.
+
+---
+
+## Topic 2 — Sharing UI State Across Components (FilterBar ↔ TodoList) 🔁
+
+Why this matters
+- `FilterBar.jsx` currently holds filter UI state locally while `TodoList.jsx` depends on it. This pattern raises questions about coupling, testability, and the preferred data-flow for UI-centric state.
+
+Trade-offs people have raised
+- Local-first: Keeps components portable and easy to reuse/test in isolation.
+- Lifted/shared: Simplifies coordination between components and avoids prop-drilling or duplicated logic.
+- Evented/selector approach: Decouples sender/receiver but adds indirection and cognitive cost.
+
+Open questions to discuss
+- For UI-driven state (filters, sort, focused item), when should we "lift" state vs emit events vs read from a shared store?
+- Should UI state that affects data selection (e.g., filter text) be treated differently from ephemeral UI state (e.g., which dropdown is open)?
+- What are acceptable coupling boundaries between presentational and container components in this repo?
+- What patterns make the components easiest to test and to extend by newcomers?
+
+Concrete asks for reviewers
+- Share a short code example (gist or small PR) showing your preferred pattern in this codebase (lifted state, context selector, or an event bus).
+- Provide one compatibility checklist item that a reviewer should look for in PRs touching `FilterBar.jsx` or `TodoList.jsx`.
+
+Small experiments we can run
+- Implement a tiny "shared-filter" example (PR) that preserves current behavior but documents runtime data flow and tests.
+- Add unit tests asserting that `TodoList` behavior only changes when filter semantics change (helps isolate coupling).
+
+---
+
+## Topic 3 — Performance Considerations & Timing of Optimization ⚖️
+
+Why this matters
+- Right now derived data is recalculated on every render and `localStorage` writes occur on each state change. These are fine for small datasets, but contributors are concerned about scaling and cognitive overhead from premature optimizations.
+
+Perspectives to balance
+- Optimize early: Proactively avoid patterns that cause future painful refactors as the app and contributor base grows.
+- Optimize late: Keep the code simple and understandable; optimize when there's measurable need.
+- Evidence-first: Prefer lightweight benchmarks/telemetry and targeted micro-optimizations over premature complexity.
+
+Open questions for the community
+- What are realistic performance targets for this project (e.g., 10k todos, mobile responsiveness)?
+- Which optimizations should be considered "low-cost" and acceptable now? (memoization, debounced writes, selective rendering)
+- Which changes would add unacceptable complexity for new contributors?
+- What minimal benchmarks, tests, or CI checks would give us confidence before and after optimizations?
+
+Suggested experiments and data to collect
+- Add a small benchmark script or story that simulates 1k–10k todos and measures render/update times.
+- Replace immediate `localStorage` writes with a debounce (in a PR) and measure impact.
+- Propose one measurable perf check we can add to CI (optional — e.g., render time for a synthetic large list).
+
+> Note: do not propose heavy abstractions (e.g., full virtualization + SSR) unless someone provides a short prototype and measurable benefit.
+
+---
+
+## How to participate (all threads) — inclusive & practical 👥
+
+- If you’re new: please respond with a short use-case or the change you wanted to make that raised this question.
+- If you’ve maintained similar projects: share concrete examples, trade-offs, or a tiny PR we can use as a reference.
+- When replying, prefer evidence: short benchmarks, links to PRs, minimal code snippets, or a one-paragraph rationale.
+- Labeling/help: maintainers — please add labels like discussion/state-management, discussion/ui, discussion/perf to relevant replies.
+
+Suggested next steps for the repo (vote/volunteer)
+1. Collect 3 representative examples from the codebase (help wanted) ✅
+2. Encourage 1–2 short PRs that implement alternative approaches for a single case (experiments) ⚙️
+3. If consensus is unclear after experiments, open an RFC that captures criteria and migration cost 📝
+
+---
+
+## Closing — invitation to collaborate ✨
+
+We want alignment that is practical and easy for new contributors to follow. Please pick one thread above to comment on (or open a short PR as an experiment). If you’re willing to prototype an approach, reply with "I can PR" and which Topic you’ll tackle.
+
+Thanks — looking forward to practical examples, small experiments, and diverse perspectives.
