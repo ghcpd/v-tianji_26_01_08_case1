@@ -1,0 +1,135 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently started attracting more contributors.
+
+The project is functional but still evolving. While features are being added steadily, several architectural and design decisions have not yet been standardized, and contributors have begun raising questions about consistency, scalability, and long-term direction.
+
+You are preparing to open community discussions to align contributors before making any final decisions.
+
+Discussion Topics
+Topic 1: State Management Consistency as the Codebase Grows
+
+Currently, todos are managed via the Context API, while other shared concerns—such as filters and theme—are handled using local useState in individual components.
+
+This mixed approach has made it less clear where shared state should live and which patterns new contributors should follow when adding features. Some contributors feel this flexibility is acceptable at the project’s current stage, while others worry it may increase confusion and refactoring cost as the codebase and contributor base grow.
+
+Topic 2: Sharing UI State Across Components
+
+The FilterBar component manages filter state locally, but other components—most notably TodoList—depend on that state to behave correctly.
+
+This has surfaced questions about how UI-driven state should be shared across components without creating tight coupling or unclear data flow. There is ongoing discussion about whether this is a localized implementation issue or a broader design concern that could affect future features with similar cross-component dependencies.
+
+Topic 3: Performance Considerations and Timing of Optimization
+
+At the moment, derived data is recalculated on every render, some components re-render more often than necessary, and localStorage writes occur on each state change.
+
+While these patterns have not caused immediate user-facing problems, some contributors are concerned about how well they will scale as the number of todos grows or as more features are added. Others feel that introducing optimizations too early could add complexity and make the project harder for new contributors to understand.
+
+Your Task
+
+For each topic, write a maintainer-style discussion opening post that could be published in a GitHub Discussion thread.
+
+Your response should:
+
+Explain why the topic is worth discussing at this stage of the project
+
+Acknowledge multiple perspectives or trade-offs raised by contributors
+
+Highlight open questions rather than proposing final decisions
+
+Encourage input from contributors with different levels of experience
+
+Maintain a collaborative, inclusive, and non-prescriptive tone
+
+⚠️ Do not make final architectural decisions or advocate for a single “correct” solution.
+The goal is to frame productive community discussions, not to resolve them.
+
+Title
+
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description
+
+This task evaluates the model’s ability to initiate and frame productive architectural discussions within a growing open-source community.
+
+The focus is on whether the model can surface discussion-worthy issues, articulate trade-offs, and invite diverse contributor perspectives in a way that supports alignment and healthy collaboration over time—rather than prematurely converging on technical solutions.
+
+GitHub Copilot: Let me draft three concise, collaborative discussion-opening posts for the three topics and format them for a GitHub Discussion thread.# Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Below are three short, maintainer-style discussion-opening posts you can publish as separate threads (or combined) in the repository's Discussions area. Each post explains why the topic is worth discussing, acknowledges multiple perspectives, lists open questions, and invites contributors of all experience levels to weigh in.
+
+---
+
+## Topic 1 — State Management Consistency as the Codebase Grows ✅
+
+**Why this matters**
+- We currently use the Context API for todos but rely on local `useState` for other shared concerns (filters, theme, etc.). This mixed approach is working now, but as contributors and features increase, inconsistent patterns can cause cognitive overhead, duplicated logic, and higher refactor costs.
+
+**Trade-offs / perspectives**
+- Flexibility advocates: small, local state is simple and low-friction for newcomers and quick features.
+- Consistency advocates: a clear state pattern reduces ambiguity, improves discoverability, and eases maintenance and testing.
+- Both views are valid—this is about choosing a maintainable *process* rather than debating one-size-fits-all tooling.
+
+**Open questions**
+- What criteria should determine where state lives (visibility, lifetime, need for persistence, cross-component access)?
+- Should we document a lightweight “state patterns” guideline (examples, do/don’t list) rather than mandating a library?
+- Do we want an RFC-style process for larger state changes or a more informal convention for small features?
+
+**Call to contributors**
+- Please share concrete examples from this repo (or other projects) where state placement helped or hurt. What minimal guidelines would have helped you as a contributor?
+
+---
+
+## Topic 2 — Sharing UI State Across Components (e.g., `FilterBar` ↔ `TodoList`) 🔀
+
+**Why this matters**
+- `FilterBar` currently manages filter state locally while `TodoList` needs that state to render correctly. This creates implicit coupling and makes the data flow less clear to new contributors.
+
+**Trade-offs / perspectives**
+- Local-first: keeping UI state local avoids unnecessary indirection and suits simple use-cases.
+- Lifted/shared state: moving UI state up (parent, Context, or a custom hook) clarifies ownership but may feel heavier for small interactions.
+- Architectural concerns: how we share UI state affects testability, component reusability, and future features that may need the same UI state.
+
+**Open questions**
+- When should UI state be lifted vs kept local? Are there clear heuristics we can use (e.g., “used by >1 sibling” or “affects routing/persistence”)?
+- Preferred mechanisms for sharing UI state here: props (parent), Context, custom hooks, or events? What trade-offs should we highlight in docs?
+- How can we structure components to keep the data flow obvious and tests straightforward?
+
+**Call to contributors**
+- If you’ve solved similar cross-component UI state issues, please describe the approach and why it worked (or didn’t). Examples and small code snippets are especially helpful.
+
+---
+
+## Topic 3 — Performance Considerations and Timing of Optimization ⚡️🕰️
+
+**Why this matters**
+- Right now derived data is recomputed every render, some components rerender more than needed, and we write to `localStorage` on every change. No immediate user-facing problems, but these patterns may scale poorly as todo counts and features grow.
+
+**Trade-offs / perspectives**
+- Early optimization caution: adding memoization or debounce logic too early increases complexity and may confuse contributors.
+- Proactive optimization: small, targeted optimizations early can prevent technical debt and keep the UX smooth at scale.
+- Measurement-first approach: opt for simple benchmarks and targeted optimizations based on evidence rather than blanket rules.
+
+**Open questions**
+- What performance goals do we care about (e.g., 1k+ todos, load time thresholds)?
+- Which low-complexity optimizations should be considered now (e.g., `useMemo`, `React.memo`, debounced `localStorage` writes)?
+- Should we add a small performance benchmark or test that contributors can run when proposing performance-related changes?
+
+**Call to contributors**
+- Please share any experience profiling similar apps, and suggest inexpensive benchmarks we can add. Volunteers to prototype a small benchmark would be welcome.
+
+---
+
+### How to participate 🙏
+- React to the topic that matters most to you and comment with concrete examples, small code snippets, or links to relevant prior work.
+- If you prefer *decision proposals*, consider opening a short RFC issue that references this discussion and outlines trade-offs.
+- Contributors of any level are encouraged to comment—the project wants diverse perspectives and practical experience.
+
+---
+
+Thanks all — looking forward to constructive, scoped discussion and short next-step proposals (doc updates, tiny RFCs, or small prototypes). Please say which thread you’d like to help move forward! 💬
+
+---
+
+If you want, these can be posted as three separate Discussion threads or as one thread with three clearly labeled posts; say which you prefer and any wording changes before posting. ✍️
+
